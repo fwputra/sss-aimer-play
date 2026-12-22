@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SSS Aimer (greybox)</title>
     <meta name="claude:search" content="A browser aim trainer greybox: a blocky first-person dungeon with monsters that are aim drills (static click, strafing dynamic click, Gridshot golem, micro-adjust spider eyes, tracking serpent and harpies, two-phase bosses), six weapons that play differently, Easy, Medium and Hard difficulty, and a training dummy. Hits charge a weapon for a finisher while the monster's attack clock fills. Like an aim trainer crossed with an action RPG fight." />
-    <script type="module" crossorigin src="./assets/index-SOQqr7_8.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DLe_xmV6.css">
+    <script type="module" crossorigin src="./assets/index-BqgkBdXn.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C784TL2D.css">
   </head>
   <body class="menus">
     <div id="app">
@@ -219,10 +219,14 @@
       
       <div id="results" class="overlay hidden">
         <div class="panel">
+          
           <h2 id="r-title">Cleared</h2>
-          <div id="r-grade">S</div>
-          <div id="r-notes" class="r-notes"></div>
-          <table id="r-table"></table>
+          <p id="r-sub"></p>
+          <div class="r-main">
+            <div id="r-grade" class="r-card">S</div>
+            <div class="r-card"><div id="r-panel"></div><div id="r-notes"></div></div>
+          </div>
+          <dl id="r-stats"></dl>
           <div class="row">
             <button id="again" class="primary">Again</button>
             <button id="change-rank">Change difficulty</button>
@@ -231,6 +235,7 @@
           <div id="r-ranks" class="ranks r-ranks hidden"></div>
           <p class="hint warn fps-warn hidden"></p>
           <div id="send-slot-results" class="send-slot"></div>
+          <p id="r-debug" class="hint debug-only"></p>
           <p id="copy-status" class="hint debug-only"></p>
         </div>
       </div>
