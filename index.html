@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SSS Aimer (greybox)</title>
     <meta name="claude:search" content="A browser aim trainer greybox: a blocky first-person dungeon with monsters that are aim drills (static click, strafing dynamic click, Gridshot golem, micro-adjust spider eyes, tracking serpent and harpies, two-phase bosses), six weapons that play differently, Easy, Medium and Hard difficulty, and a training dummy. Hits charge a weapon for a finisher while the monster's attack clock fills. Like an aim trainer crossed with an action RPG fight." />
-    <script type="module" crossorigin src="./assets/index-BhBLA2wb.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CcIxCxcQ.css">
+    <script type="module" crossorigin src="./assets/index-DfJ0VGTV.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DXTl5-X_.css">
   </head>
   <body>
     <div id="app">
@@ -79,10 +79,13 @@
               <button id="dummy-start" class="dummy-btn"></button>
             </div>
             <div class="col">
-              <div class="pick-label">2 · Difficulty</div>
-              <div id="ranks" class="ranks"></div>
-              <div class="pick-label">3 · Gate</div>
-              <div id="gates"></div>
+              <div class="pick-label">2 · Quick play <span class="pick-note">adapts to you</span></div>
+              <div id="gates-quick" class="gate-list"></div>
+              <div class="tiered">
+                <div class="pick-label">3 · Gates <span class="pick-note">pick a difficulty</span></div>
+                <div id="ranks" class="ranks"></div>
+                <div id="gates" class="gate-list"></div>
+              </div>
               <div id="send-slot-menu" class="send-slot"></div>
               <div class="pick-label sub-label debug-only">Debug: one monster</div>
               <div id="mobs" class="debug-only"></div>
