@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SSS Aimer (greybox)</title>
     <meta name="claude:search" content="A browser aim trainer greybox: a blocky first-person dungeon with monsters that are aim drills (static click, strafing dynamic click, Gridshot golem, micro-adjust spider eyes, tracking serpent and harpies, two-phase bosses), six weapons that play differently, Easy, Medium and Hard difficulty, and a training dummy. Hits charge a weapon for a finisher while the monster's attack clock fills. Like an aim trainer crossed with an action RPG fight." />
-    <script type="module" crossorigin src="./assets/index-CqRkgBGM.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DVeNKMPF.css">
+    <script type="module" crossorigin src="./assets/index-Cpz2VC0L.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CMuQq_EC.css">
   </head>
   <body>
     <div id="app">
@@ -63,7 +63,7 @@
         <div class="panel wide">
           <div class="menu-head">
             <h1>SSS AIMER</h1>
-            <span class="tag">v0.9 · balance <span class="balance-ver"></span></span>
+            <span class="tag">v0.10 · update 16 · balance <span class="balance-ver"></span></span>
             <div class="head-btns">
               <button id="how-open" class="icon-btn" title="How to play"></button>
               <button id="open-settings" class="icon-btn" title="Settings"></button>
@@ -102,6 +102,7 @@
       <div id="settings" class="overlay hidden">
         <div class="panel">
           <h2 id="settings-title">Settings</h2>
+          <p id="settings-check" class="setup-intro warn hidden"></p>
           <p id="setup-intro" class="setup-intro hidden">Match your aim to the game you play, so it feels the same here.</p>
           <div class="grid">
             <label class="wide">Your name <span class="hint-inline">(any nickname works)</span> <input id="s-name" type="text" maxlength="40" placeholder="e.g. Sam" /><span id="name-need" class="need hidden">Please enter a name, so your runs can be told apart.</span></label>
@@ -139,6 +140,13 @@
       </div>
 
       
+      <div id="whatsnew" class="overlay hidden">
+        <div class="panel tut whatsnew">
+          <h2>What's new since you last played</h2>
+          <div id="wn-list"></div>
+          <div class="row"><button id="wn-ok" class="primary">Got it</button></div>
+        </div>
+      </div>
       <div id="howto" class="overlay hidden">
         <div class="panel tut howto">
           <h2>How to play</h2>
