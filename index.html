@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SSS Aimer (greybox)</title>
     <meta name="claude:search" content="A browser aim trainer greybox: a blocky first-person dungeon with monsters that are aim drills (static click, strafing dynamic click, Gridshot golem, micro-adjust spider eyes, tracking serpent and harpies, two-phase bosses), six weapons that play differently, Easy, Medium and Hard difficulty, and a training dummy. Hits charge a weapon for a finisher while the monster's attack clock fills. Like an aim trainer crossed with an action RPG fight." />
-    <script type="module" crossorigin src="./assets/index-D1LYFnmk.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DEwvZZ2Y.css">
+    <script type="module" crossorigin src="./assets/index-3XLC2iyr.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BEd11_Oj.css">
   </head>
   <body>
     <div id="app">
@@ -101,12 +101,12 @@
 
       
       <div id="settings" class="overlay hidden">
-        <div class="panel">
+        <div class="panel settings">
           <h2 id="settings-title">Settings</h2>
           <p id="settings-check" class="setup-intro warn hidden"></p>
           <p id="setup-intro" class="setup-intro hidden">Match your aim to the game you play, so it feels the same here.</p>
           <div class="grid">
-            <label class="wide">Your name <span class="hint-inline">(any nickname works)</span> <input id="s-name" type="text" maxlength="40" placeholder="e.g. Sam" /><span id="name-need" class="need hidden">Please enter a name, so your runs can be told apart.</span></label>
+            <label class="name-field">Your name <span class="hint-inline">(any nickname works)</span> <input id="s-name" type="text" maxlength="40" placeholder="e.g. Sam" /><span id="name-need" class="need hidden">Please enter a name, so your runs can be told apart.</span></label>
             <div class="sec wide">Aim</div>
             <label>Game you play <select id="s-game"></select></label>
             <label>Mouse DPI <input id="s-dpi" type="number" step="50" min="100" max="32000" /></label>
@@ -114,10 +114,10 @@
             <label><span id="s-fov-label">FOV</span> <input id="s-fov" type="number" step="1" min="60" max="130" /></label>
             <p class="hint wide" id="s-derived"></p>
             <input id="s-cm" type="hidden" />
-            <div class="sec wide not-welcome">Crosshair</div>
+            <div class="sec half not-welcome">Crosshair</div>
+            <div class="sec half not-welcome">Graphics</div>
             <div class="field not-welcome"><span>Color</span> <input id="s-xc" type="color" /></div>
             <label class="not-welcome">Size (px) <input id="s-xs" type="number" min="2" max="16" /></label>
-            <div class="sec wide not-welcome">Graphics</div>
             <label class="not-welcome">Quality
               <select id="s-quality"><option value="high">High</option><option value="medium">Medium</option><option value="low">Low (slow computers)</option></select>
             </label>
