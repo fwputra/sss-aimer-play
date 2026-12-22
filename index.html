@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SSS Aimer (greybox)</title>
+    <meta name="claude:search" content="A browser aim trainer greybox: a blocky first-person dungeon with monsters that are aim drills (static click, strafing dynamic click, Gridshot golem, micro-adjust spider eyes, tracking serpent and harpies, two-phase bosses), six weapons that play differently, Easy, Medium and Hard difficulty, and a training dummy. Hits charge a weapon for a finisher while the monster's attack clock fills. Like an aim trainer crossed with an action RPG fight." />
+    <script type="module" crossorigin src="./assets/index-ZiZA0Ayd.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DVeNKMPF.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="view"></canvas>
+
+      
+      <div id="hud" class="hidden">
+        
+        <div id="mob-panel" class="hidden">
+          <div id="mob-name">Goblin Chieftain <span class="rank">B</span></div>
+          <div class="bars">
+            <div class="bar hp"><div id="mob-hp" class="fill hp"></div></div>
+            <div class="bar clock"><div id="mob-clock" class="fill clock"></div></div>
+            <div class="bar stun"><div id="mob-stun" class="fill stunfill"></div></div>
+          </div>
+          <div id="mob-state"></div>
+        </div>
+        
+        <div id="mob-float" class="hidden">
+          <div class="bar hp"><div id="fl-hp" class="fill hp"></div></div>
+          <div class="bar clock"><div id="fl-clock" class="fill clock"></div></div>
+          <div class="bar stun"><div id="fl-stun" class="fill stunfill"></div></div>
+        </div>
+        <div id="timer">0.0</div>
+        <div id="room-tag"></div>
+        <div id="crosshair"></div>
+        <div id="charge"></div>
+        <div id="player-panel">
+          <div class="bar"><div id="player-hp" class="fill php"></div></div>
+          <div class="label">HP</div>
+        </div>
+        <div id="weapon-label"></div>
+        <div id="fps"></div>
+        <div id="build-tag">balance <span class="balance-ver"></span></div>
+        <div id="slash"></div>
+        <div id="sight" class="hidden"></div>
+        <div id="vignette"></div>
+        <div id="fin-bars"></div>
+        <div id="fin-flash"></div>
+        <div id="floaters"></div>
+        <div id="dmg-counter">
+          <div class="dc-total"><span class="k">TOTAL</span><span class="v">0</span></div>
+          <div class="dc-combo"><span class="k">COMBO</span><span class="v">0</span><span class="u">hits</span></div>
+        </div>
+        <div id="walk-fade"></div>
+        <div id="room-banner"><div class="big"></div><div class="sub"></div></div>
+        <div id="phase-banner"><div class="big">PHASE 2</div><div class="sub" id="phase-sub"></div></div>
+        <div id="countdown"></div>
+        <div id="style-toast"></div>
+      </div>
+
+      
+      <div id="menu" class="overlay">
+        <div class="panel wide">
+          <div class="menu-head">
+            <h1>SSS AIMER</h1>
+            <span class="tag">v0.9 · balance <span class="balance-ver"></span></span>
+            <div class="head-btns">
+              <button id="how-open" class="icon-btn" title="How to play"></button>
+              <button id="open-settings" class="icon-btn" title="Settings"></button>
+              <button class="fs-btn icon-btn" title="Fullscreen"></button>
+            </div>
+          </div>
+          <div class="cols">
+            <div class="col">
+              <div class="pick-label">1 · Weapon</div>
+              <div id="weapons-standard" class="weapons"></div>
+              <div class="group-label">Special</div>
+              <div id="weapons-special" class="weapons"></div>
+              <button id="dummy-start" class="dummy-btn"></button>
+            </div>
+            <div class="col">
+              <div class="pick-label">2 · Difficulty</div>
+              <div id="ranks" class="ranks"></div>
+              <div class="pick-label">3 · Gate</div>
+              <div id="gates"></div>
+              <div id="send-slot-menu" class="send-slot"></div>
+              <div class="pick-label sub-label debug-only">Debug: one monster</div>
+              <div id="mobs" class="debug-only"></div>
+            </div>
+          </div>
+          <div class="row left bottom">
+            <span class="plan-line">Testing for us? Play both gates with 2 weapons each, then press <b>Send results</b>.</span>
+            <span id="browser-note" class="browser-note"></span>
+            <span class="browser-note warn fps-warn hidden"></span>
+            <button id="start" class="primary debug-only">Fight</button>
+            <button id="blind-start" class="debug-only" title="10 runs at 10 hidden tunings in random order">Blind tuning test</button>
+          </div>
+        </div>
+      </div>
+
+      
+      <div id="settings" class="overlay hidden">
+        <div class="panel">
+          <h2 id="settings-title">Settings</h2>
+          <p id="setup-intro" class="setup-intro hidden">Match your aim to the game you play, so it feels the same here.</p>
+          <div class="grid">
+            <label class="wide">Your name <span class="hint-inline">(any nickname works)</span> <input id="s-name" type="text" maxlength="40" placeholder="e.g. Sam" /><span id="name-need" class="need hidden">Please enter a name, so your runs can be told apart.</span></label>
+            <div class="sec wide">Aim</div>
+            <label>Game you play <select id="s-game"></select></label>
+            <label>Mouse DPI <input id="s-dpi" type="number" step="50" min="100" max="32000" /></label>
+            <label><span id="s-sens-label">Sensitivity in that game</span> <input id="s-val" type="number" step="0.001" min="0.001" max="200" /></label>
+            <label><span id="s-fov-label">FOV</span> <input id="s-fov" type="number" step="1" min="60" max="130" /></label>
+            <p class="hint wide" id="s-derived"></p>
+            <input id="s-cm" type="hidden" />
+            <div class="sec wide not-welcome">Crosshair</div>
+            <div class="field not-welcome"><span>Color</span> <input id="s-xc" type="color" /></div>
+            <label class="not-welcome">Size (px) <input id="s-xs" type="number" min="2" max="16" /></label>
+            <div class="sec wide not-welcome">Graphics</div>
+            <label class="not-welcome">Quality
+              <select id="s-quality"><option value="high">High</option><option value="medium">Medium</option><option value="low">Low (slow computers)</option></select>
+            </label>
+            <label class="not-welcome">Frame rate cap
+              <select id="s-fpscap"><option value="0">No cap</option><option value="240">240</option><option value="144">144</option><option value="120">120</option><option value="60">60</option></select>
+            </label>
+            <p class="hint wide not-welcome">Low frame rate? Turn on hardware acceleration in Chrome: Settings, System, "Use graphics acceleration when available", then restart Chrome.</p>
+            <div class="sec wide not-welcome">Sound and other</div>
+            <label class="not-welcome">Volume <input id="s-vol" type="range" min="0" max="1" step="0.05" /></label>
+            <label class="check not-welcome"><input id="s-autofs" type="checkbox" /> Fullscreen when I play</label>
+            <label class="check not-welcome auto-only hidden"><input id="s-autosend" type="checkbox" /> Send play data automatically</label>
+            <label class="check not-welcome"><input id="s-debug" type="checkbox" /> Debug mode</label>
+            <label class="debug-only">Eagle Sight (parked Arbalest)
+              <select id="s-sight"><option value="hold">Hold to zoom</option><option value="toggle">Click to toggle</option></select>
+            </label>
+          </div>
+          <p class="hint welcome-only manual-only">Saved on this device. Only shared if you send results.</p>
+          <p class="hint welcome-only auto-only hidden">Your play data (name, player ID, fight results and aim settings) is sent automatically to help balance the game. You can turn this off in Settings.</p>
+          <div class="row"><button id="close-settings" class="primary">Done</button></div>
+        </div>
+      </div>
+
+      
+      <div id="howto" class="overlay hidden">
+        <div class="panel tut howto">
+          <h2>How to play</h2>
+          <ul class="basics">
+            <li><span class="pic" data-icon="click"></span><span>Click the red points on the monster.</span></li>
+            <li><span class="pic" data-icon="hold"></span><span>On moving monsters, <b>hold</b> the button on a point until it breaks.</span></li>
+            <li><span class="pic" data-icon="clock"></span><span>Be fast: break points before the monster's attack bar fills.</span></li>
+          </ul>
+          <div class="legend">
+            <div class="legend-pic">
+              <div class="bar hp"><div class="fill hp" style="transform: scaleX(0.7)"></div></div>
+              <div class="bar clock"><div class="fill clock" style="transform: scaleX(0.45)"></div></div>
+              <div class="bar stun"><div class="fill stunfill" style="transform: scaleX(0.3)"></div></div>
+            </div>
+            <div class="legend-keys">
+              <div><b class="k-hp">Health</b></div>
+              <div><b class="k-clock">Attack</b>: when full, it hits you</div>
+              <div><b class="k-stun">Stun</b>: when full, it freezes</div>
+            </div>
+          </div>
+          <button id="how-more" class="ghost">More details</button>
+          <ul id="how-details" class="hidden">
+            <li>Each hit fills the charge bar under the crosshair. When it's full you leap in for a <b>finisher</b>, the big damage.</li>
+            <li>A miss drops one charge bar. It never resets your chain.</li>
+            <li>Hits and finishers push the attack bar back. Each weapon does it its own way.</li>
+            <li>Finishers fill the stun bar. A full stun bar freezes the monster.</li>
+            <li><b>Difficulty</b>: Easy has bigger, slower points; Hard has smaller, faster ones.</li>
+            <li>A gate is one run: three monsters, then a two-phase boss. Your health carries over.</li>
+            <li>Press <kbd>Esc</kbd> to pause.</li>
+            <li>Your runs are saved in this browser. Don't use incognito: closing it deletes them.</li>
+          </ul>
+          <button id="how-ok" class="primary">Got it</button>
+        </div>
+      </div>
+
+      
+      <div id="tutorial" class="overlay hidden">
+        <div class="panel small tut">
+          <div class="wi-head"><span id="wi-icon" class="wi-icon"></span><h2 id="tut-title">Katana</h2><span id="wi-tier" class="wtier"></span></div>
+          <p id="wi-blurb" class="wi-blurb"></p>
+          <button id="wi-more" class="ghost">More details</button>
+          <ul id="tut-lines" class="hidden"></ul>
+          <div class="row">
+            <button id="wi-dummy" class="primary">Try it on a dummy</button>
+            <button id="tut-ok">Close</button>
+          </div>
+        </div>
+      </div>
+
+      
+      <div id="pause" class="overlay hidden">
+        <div class="panel small">
+          <h2 id="pause-title">Paused</h2>
+          <p class="hint lock-hint">Click to lock your mouse. <kbd>Esc</kbd> unlocks it.</p>
+          <button id="resume" class="primary big-lock">Click to fight</button>
+          <button class="fs-btn">Fullscreen</button>
+          <button id="quit">Back to menu</button>
+          <p class="hint debug-only">Tuning sliders are open on the right. Changes apply live.</p>
+        </div>
+      </div>
+
+      
+      <div id="results" class="overlay hidden">
+        <div class="panel">
+          <h2 id="r-title">Cleared</h2>
+          <div id="r-grade">S</div>
+          <table id="r-table"></table>
+          <div class="row">
+            <button id="again" class="primary">Again</button>
+            <button id="change-rank">Change difficulty</button>
+            <button id="to-menu">Menu</button>
+          </div>
+          <div id="r-ranks" class="ranks r-ranks hidden"></div>
+          <p class="hint warn fps-warn hidden"></p>
+          <div id="send-slot-results" class="send-slot"></div>
+          <p id="copy-status" class="hint debug-only"></p>
+        </div>
+      </div>
+
+      
+      <div id="survey" class="overlay hidden">
+        <div class="panel survey">
+          <h2>Quick questions</h2>
+          <p class="hint">Sent together with your fight data. Be honest: "boring" helps more than nice.</p>
+          <div class="q3">
+            <div class="q"><div class="ql">How fun?</div><div id="sv-fun" class="scale"></div><div class="scale-ends"><span>not fun</span><span>very fun</span></div></div>
+            <div class="q"><div class="ql">How hard?</div><div id="sv-diff" class="scale"></div><div class="scale-ends"><span>too easy</span><span>too hard</span></div></div>
+            <div class="q"><div class="ql">Play again?</div><div id="sv-replay" class="scale"></div><div class="scale-ends"><span>no</span><span>definitely</span></div></div>
+          </div>
+          <div class="q"><div class="ql">What was hardest? <span class="pick-all">pick all that apply</span></div><div id="sv-hard" class="chips"></div></div>
+          <div class="q"><div class="ql">Favorite weapons? <span class="pick-all">pick all that apply</span></div><div id="sv-fav" class="chips"></div></div>
+          <div class="q"><div class="ql">Anything else? <span class="hint-inline">(optional)</span></div><textarea id="sv-notes" rows="3" maxlength="500" placeholder="What felt good, what felt bad, bugs..."></textarea><div id="sv-count" class="sv-count">0 / 500</div></div>
+          <div class="row">
+            <a id="sv-send" class="btn primary hidden" target="_blank" rel="noopener">Send results</a>
+            <button id="sv-copy" class="primary">Copy data with my answers</button>
+            <button id="sv-skip" class="ghost">Skip and copy</button>
+          </div>
+        </div>
+      </div>
+
+      
+      <div id="export" class="hidden">
+        <p id="unsent" class="unsent hidden"></p>
+        <button id="export-send" class="primary hidden">Send results</button>
+        <p class="send-what">Sends your name, player ID, fight results, aim settings, which days you played and a few quick answers.</p>
+        <button id="export-copy" class="primary">Copy training data</button>
+        <p id="survey-done" class="hint"></p>
+        <p id="export-status"></p>
+        <div id="copy-box" class="hidden">
+          <textarea id="export-text" readonly spellcheck="false" aria-label="Training data"></textarea>
+          <p class="hint">If Copy fails: click the box, press Ctrl+A then Ctrl+C, and paste it into the chat.</p>
+        </div>
+        <div class="debug-only">
+          <p id="export-info"></p>
+          <label class="exp-ver">Runs from <select id="export-ver"></select></label>
+          <button id="export-clear" class="ghost">Clear runs from older builds</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
