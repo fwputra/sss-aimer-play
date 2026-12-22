@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SSS Aimer (greybox)</title>
     <meta name="claude:search" content="A browser aim trainer greybox: a blocky first-person dungeon with monsters that are aim drills (static click, strafing dynamic click, Gridshot golem, micro-adjust spider eyes, tracking serpent and harpies, two-phase bosses), six weapons that play differently, Easy, Medium and Hard difficulty, and a training dummy. Hits charge a weapon for a finisher while the monster's attack clock fills. Like an aim trainer crossed with an action RPG fight." />
-    <script type="module" crossorigin src="./assets/index--SXK6YCI.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-ymOQyAC4.css">
+    <script type="module" crossorigin src="./assets/index-D1LYFnmk.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DEwvZZ2Y.css">
   </head>
   <body>
     <div id="app">
@@ -89,7 +89,8 @@
             </div>
           </div>
           <div class="row left bottom">
-            <span class="plan-line">Testing for us? Play both gates with 2 weapons each, then press <b>Send results</b>.</span>
+            <span class="plan-line moved manual-only">This game has moved to <a href="https://fwputra.github.io/sss-aimer-play/" target="_blank" rel="noopener">fwputra.github.io/sss-aimer-play</a>. Play there for new updates. If you have unsent runs here, press <b>Send results</b> once first.</span>
+            <span class="plan-line auto-only hidden">Testing phase: your play data is sent automatically after each run (you can turn this off in Settings). Tell us what you think with <b>Send feedback</b>.</span>
             <span id="browser-note" class="browser-note"></span>
             <span class="browser-note warn fps-warn hidden"></span>
             <button id="start" class="primary debug-only">Fight</button>
@@ -140,6 +141,10 @@
       </div>
 
       
+      <div id="update-bar" class="update-bar hidden">
+        <span>A new version is out.</span>
+        <button id="update-go" class="primary">Refresh to update</button>
+      </div>
       <div id="whatsnew" class="overlay hidden">
         <div class="panel tut whatsnew">
           <h2>What's new since you last played</h2>
@@ -231,7 +236,7 @@
       <div id="survey" class="overlay hidden">
         <div class="panel survey">
           <h2>Quick questions</h2>
-          <p class="hint">Sent together with your fight data. Be honest: "boring" helps more than nice.</p>
+          <p class="hint"><span class="manual-only">Sent together with your fight data. </span>Be honest: "boring" helps more than nice.</p>
           <div class="q3">
             <div class="q"><div class="ql">How fun?</div><div id="sv-fun" class="scale"></div><div class="scale-ends"><span>not fun</span><span>very fun</span></div></div>
             <div class="q"><div class="ql">How hard?</div><div id="sv-diff" class="scale"></div><div class="scale-ends"><span>too easy</span><span>too hard</span></div></div>
@@ -252,7 +257,7 @@
       <div id="export" class="hidden">
         <p id="unsent" class="unsent hidden"></p>
         <button id="export-send" class="primary hidden">Send results</button>
-        <p class="send-what">Sends your name, player ID, fight results, aim settings, which days you played and a few quick answers.</p>
+        <p class="send-what manual-only">Sends your name, player ID, fight results, aim settings, which days you played and a few quick answers.</p>
         <button id="export-copy" class="primary">Copy training data</button>
         <p id="survey-done" class="hint"></p>
         <p id="export-status"></p>
