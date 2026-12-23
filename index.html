@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SSS Aimer (greybox)</title>
     <meta name="claude:search" content="A browser aim trainer greybox: a blocky first-person dungeon with monsters that are aim drills (static click, strafing dynamic click, Gridshot golem, micro-adjust spider eyes, tracking serpent and harpies, two-phase bosses), six weapons that play differently, Easy, Medium and Hard difficulty, and a training dummy. Hits charge a weapon for a finisher while the monster's attack clock fills. Like an aim trainer crossed with an action RPG fight." />
-    <script type="module" crossorigin src="./assets/index-B-ihdW6V.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-1IkHHmYR.css">
+    <script type="module" crossorigin src="./assets/index-CJxKJDz5.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D4qs3NPE.css">
   </head>
   <body class="menus">
     <div id="app">
@@ -131,6 +131,7 @@
             <div class="sec wide not-welcome">Sound and other</div>
             <label class="not-welcome">Volume <input id="s-vol" type="range" min="0" max="1" step="0.05" /></label>
             <label class="check not-welcome"><input id="s-autofs" type="checkbox" /> Fullscreen when I start a gate</label>
+            <label class="check not-welcome"><input id="s-askLower" type="checkbox" /> Ask before lowering the Quick Hunt level</label>
             <label class="check not-welcome auto-only hidden"><input id="s-autosend" type="checkbox" /> Send play data automatically</label>
             <label class="check not-welcome"><input id="s-debug" type="checkbox" /> Debug mode</label>
             <label class="debug-only">Eagle Sight (parked Arbalest)
@@ -201,6 +202,17 @@
             <button id="wi-dummy" class="primary">Try it on a dummy</button>
             <button id="tut-ok">Close</button>
           </div>
+        </div>
+      </div>
+
+      
+      <div id="confirm-lower" class="overlay hidden">
+        <div class="panel small">
+          <h2>Lower the level?</h2>
+          <p id="cl-text" class="hint"></p>
+          <label class="check"><input id="cl-skip" type="checkbox" /> Don't ask me again</label>
+          <button id="cl-yes" class="primary">Lower the level</button>
+          <button id="cl-no">Cancel</button>
         </div>
       </div>
 
