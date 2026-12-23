@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- The title's crosshair and red cut, thicker so it reads at 16 pixels. The tile keeps it clear on light and dark tabs. -->
+  <defs>
+    <linearGradient id="ice" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="4" y2="60"><stop offset="0" stop-color="#e2f8ff"/><stop offset="1" stop-color="#5cc0fa"/></linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="13" fill="#0b2a7a"/>
+  <path d="M49.78 37.10A18.5 18.5 0 0 1 37.10 49.78M26.90 49.78A18.5 18.5 0 0 1 14.22 37.10M14.22 26.90A18.5 18.5 0 0 1 26.90 14.22M37.10 14.22A18.5 18.5 0 0 1 49.78 26.90M32 4V16M32 48V60M4 32H16M48 32H60" fill="none" stroke="url(#ice)" stroke-width="8"/>
+  <path d="M4.3 48.0C13.7 36.3 40.8 19.3 59.7 16.0C50.3 27.7 23.2 44.7 4.3 48.0Z" fill="#ff2a45" stroke="#0b2a7a" stroke-width="7" stroke-linejoin="round" paint-order="stroke"/>
+</svg>
