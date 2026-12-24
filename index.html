@@ -8,8 +8,8 @@
     <link rel="icon" href="./favicon-48.png" sizes="48x48" type="image/png" />
     <link rel="icon" href="./favicon.svg" sizes="any" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-    <script type="module" crossorigin src="./assets/index-YrI_1Ztm.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-sc4mOy1I.css">
+    <script type="module" crossorigin src="./assets/index-Ch_qDSTz.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DlvafQJ0.css">
   </head>
   <body class="menus">
     <div id="app">
@@ -120,19 +120,27 @@
             <p class="hint wide" id="s-derived"></p>
             <input id="s-cm" type="hidden" />
             <div class="sec half not-welcome">Crosshair</div>
-            <div class="sec half not-welcome">Graphics</div>
+            <div class="sec half not-welcome">Targets</div>
             <div class="field not-welcome"><span>Color</span> <input id="s-xc" type="color" /></div>
             <label class="not-welcome">Size (px) <input id="s-xs" type="number" min="2" max="16" /></label>
+            <label class="not-welcome">Look
+              <select id="s-tlook"><option value="shaded">Shaded</option><option value="flat">Flat</option></select>
+            </label>
+            <div class="field not-welcome" title="The Katana and Dual Scythes keep their own colors, because those tell you what to do."><span>Color</span>
+              <span class="target-color"><input id="s-tc" type="color" aria-label="Target color" /><i id="s-tsample"></i><button id="s-treset" type="button" class="hidden">Reset</button></span>
+            </div>
+            <div class="sec half not-welcome">Graphics</div>
+            <div class="sec half not-welcome">Sound</div>
             <label class="not-welcome">Quality
               <select id="s-quality"><option value="high">High</option><option value="medium">Medium</option><option value="low">Low (slow computers)</option></select>
             </label>
             <label class="not-welcome">Frame rate cap
               <select id="s-fpscap"><option value="0">No cap</option><option value="240">240</option><option value="144">144</option><option value="120">120</option><option value="60">60</option></select>
             </label>
-            <p class="hint wide not-welcome">Low frame rate? Turn on hardware acceleration in Chrome: Settings, System, "Use graphics acceleration when available", then restart Chrome.</p>
-            <div class="sec wide not-welcome">Sound and other</div>
             <label class="not-welcome">Sounds <input id="s-vol" type="range" min="0" max="1" step="0.05" /></label>
             <label class="not-welcome">Music <input id="s-music" type="range" min="0" max="1" step="0.05" /></label>
+            <p class="hint wide not-welcome">Low frame rate? Turn on hardware acceleration in Chrome: Settings, System, "Use graphics acceleration when available", then restart Chrome.</p>
+            <div class="sec wide not-welcome">Other</div>
             <label class="check not-welcome"><input id="s-musicon" type="checkbox" /> Play music</label>
             <label class="check not-welcome"><input id="s-autofs" type="checkbox" /> Fullscreen when I start a gate</label>
             <label class="check not-welcome"><input id="s-askLower" type="checkbox" /> Ask before lowering the Quick Hunt level</label>
@@ -164,7 +172,7 @@
         <div class="panel tut howto">
           <h2>How to play</h2>
           <ul class="basics">
-            <li><span class="pic" data-icon="click"></span><span>Click the red points on the monster.</span></li>
+            <li><span class="pic" data-icon="click"></span><span>Click the points on the monster.</span></li>
             <li><span class="pic" data-icon="hold"></span><span>On moving monsters, <b>hold</b> the button on a point until it breaks.</span></li>
             <li><span class="pic" data-icon="clock"></span><span>Be fast: break points before the monster's attack bar fills.</span></li>
           </ul>
